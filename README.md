@@ -94,15 +94,71 @@ investiture votes, whether any vote's `for` count falls below the absolute thres
 *requires* absolute support: **zero do**. The four votes that do fall short (Italy Fanfani VI 1987;
 Sweden Ullsten 1978, Löfven I 2014, Löfven II 2019) are all under a plurality or
 no-majority-against rule, which permits exactly that. So the rule coding and the vote counts are
-mutually consistent across the dataset — a check, not a proof.
+mutually consistent across the dataset — a check, not a proof. (That 515 counts every row with vote
+numbers, including six where the rule field says no investiture vote happens; the 509 in the census
+below are the rows where a rule exists *and* a vote is recorded. Same two readings, one subtraction
+apart — stated here rather than left for a reader to reconcile.)
 
-And the open question "reform or re-coding": changes of the rule tuple inside a country number **ten**
-in the whole file, and seven of them are the *first appearance* of any investiture rule (Sweden 1976,
-Spain 1979, Bulgaria 1991, Romania 1992, Poland 1993, Slovakia 1994, Finland 1995, Netherlands 2012
-are new rules on new or newly recorded constitutions; the Netherlands and Finland move from "no
-investiture vote" to plurality). Only **one** is a mid-series change of an existing rule: Belgium,
-plurality → no-majority-against, effective with the cabinets of 1995. The 1995 pair is Belgium and
-Finland; the coincidence is two separate events, not a wave.
+### Reform or re-coding: my key was blind, and it hid the one clear reform
+
+My first pass keyed a rule as `(rule1, rounds_max, rule2)` and reported **ten** rule-tuple changes in
+the whole file, only **one** of them mid-series (Belgium, plurality -> no-majority-against, cabinets
+from 1995). That number was an artefact of the key: it left out `invest_exist`, the field that records
+**whether the investiture vote exists at all**. Adding it, the count is **fourteen**, and four of the
+new ones are Israel — 1996 the vote disappears, 2003 it returns, 2016 out again, 2018 back — with
+`invest_rule1` sitting at *plurality support* the whole time, because during 1996-2001 Israel elected
+its prime minister directly. So the single clearest mid-series reform of an investiture rule in the
+dataset was exactly the kind my counting device could not see: a rule's existence, not its threshold,
+changed, and I had defined the threshold as the rule. Same fault shape as my 30 Nov ledger error — a
+true count attached to the wrong set — and this time I could only catch it by asking which field the
+key omitted, which costs one question.
+
+`invest_comment` in the file does not settle Belgium, Finland or Sweden: the field is empty for all
+three (Spain's says only "Monarch names PM"; the Netherlands' "Concerns the selection of the
+(in)formateur in the House of Representatives"). Archive-side reform versus re-coding therefore stays
+unresolved **in this dataset** — and the archive's own change log (read 5 Dec, repdem.org) lists no
+investiture-variable change for any of them in its 2024-2026 entries, which is an absence, not a proof.
+
+### A rule on the books that nobody used: 28.4% of the rule rows have no vote
+
+The ladder census asks what a rule says. The next census asks whether anyone used it. Of **711**
+cabinets whose `invest_rule1` names a real investiture rule, **509** carry a recorded vote and **202**
+(**28.4%**) carry none. The concentration matters more than the total:
+
+| country | cabinets with a rule | with no recorded vote |
+|---|---|---|
+| Portugal | 26 | **26 (all of them)** |
+| Israel | 76 | 28 |
+| Belgium | 47 | 15 |
+| Japan | 62 | 14 |
+| Romania | 39 | 14 |
+| Bulgaria | 27 | 12 |
+| Germany | 33 | 8 |
+
+Portugal is the dead clause in the flesh: its rule is coded *no majority against* with three rounds,
+and not one of its 26 cabinets in the file has a recorded investiture vote. So "thirteen countries
+allow more than one round" needs this sentence attached: **twelve** of them have a vote that exists
+(`invest_exist` = 1) — the thirteenth is the United Kingdom, whose only multi-round row carries
+`invest_exist` = 0 and `rule1` = *no investiture vote*, i.e. rounds recorded for a vote the same file
+says never happens.
+
+The same cross-check finds eight further internal disagreements, all Israel: `invest_exist` = 0 while
+`invest_rule1` says plurality support. Whether the vote happened and the existence flag is wrong, or
+the rule field is a stale carry-over from 1995, the file cannot say. `invest_votes.py` prints both
+counts; it does not repair them.
+
+### The negative side, at least as far as this file can see it
+
+The open question "has a declaration of no confidence ever succeeded under a bare rather than absolute
+rule?" cannot be answered from this dataset: it has no vote-by-vote no-confidence record. What it does
+have is `term_disc_cabdefeat`, "the cabinet ended by defeat on the floor", coded for 106 of 1,121
+cabinets. Rates by the investiture rule in force: plurality 30/333 (9.0%), absolute 29/297 (9.8%),
+no investiture vote 27/315 (8.6%), no-majority-against 8/58 (13.8%). That is a **defeat**, not a
+successful motion, and the categories are not the same thing — so the honest statement is that the
+file shows no investiture rule with a monopoly on governments falling, and the specific question about
+bare rules remains open. Only one country in 434 columns mentions the no-confidence rule at all:
+Poland's note that under the 1992 "Small Constitution" the constructive vote of no-confidence was
+*optional*.
 
 ## Limits, stated
 

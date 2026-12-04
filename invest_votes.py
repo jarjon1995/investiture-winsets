@@ -58,10 +58,17 @@ def rule_changes(rows):
         sub = sorted(sub, key=lambda r: (r["year_in"], r["cab_id"]))
         prev = None
         for r in sub:
-            key = (r["invest_rule1"], r["invest_rounds_max"], r["invest_rule2"])
+            # invest_exist must be in the key: Israel 1996-2001 removed the
+            # investiture vote (directly elected PM) while invest_rule1 stayed
+            # at 2, so a key without it reports no change at all.
+            key = (r["invest_exist"], r["invest_rule1"], r["invest_rounds_max"],
+                   r["invest_rule2"])
+            label = (f"exist={key[0]} rule1={RULE.get(key[1], key[1] or 'none')}"
+                     f" rounds={key[2] or '-'} rule2={RULE.get(key[3], '-')}")
             if prev and key != prev[0]:
-                out.append((country, prev[1]["year_in"], prev[0], r["year_in"], key))
-            prev = (key, r)
+                out.append((country, prev[1]["year_in"], prev[1], prev[2],
+                            r["year_in"], r, label))
+            prev = (key, r, label)
     return out
 
 
@@ -97,6 +104,38 @@ def ladders(rows):
     return out
 
 
+def exercise_census(rows):
+    """How often a rule that EXISTS on the books is never exercised.
+
+    The ladder census asks what the rule says. This asks whether anyone used it:
+    a cabinet with an investiture rule coded, but no vote recorded in the file.
+    Same shape as the dead clause - a rule on paper whose trigger never fires -
+    but here the gap is in the exercise, not in the definition.
+    """
+    books = [r for r in rows if r["invest_rule1"] not in ("", "5")]
+    used = [r for r in books if r["form_invest_pro"] not in ("", ".", " ")]
+    unused = [r for r in books if r["form_invest_pro"] in ("", ".", " ")]
+    assert len(used) + len(unused) == len(books)  # derived, not typed
+    by = collections.Counter(r["country_name"] for r in books)
+    miss = collections.Counter(r["country_name"] for r in unused)
+    never = sorted(c for c in by if miss[c] == by[c])
+    return books, used, unused, by, miss, never
+
+
+def coding_consistency(rows):
+    """The dataset's own investiture fields against each other, count not claim.
+
+    invest_rule1 == 5 means "no investiture vote", so it should agree with
+    invest_exist == 0. It does not always: the count below is measured, and the
+    rows it names matter for the ladder census (United Kingdom's only multi-round
+    row is one of them).
+    """
+    a = [r for r in rows if r["invest_exist"] == "0" and r["invest_rule1"] not in ("", "5")]
+    b = [r for r in rows if r["invest_exist"] == "0" and r["invest_rounds_max"].strip()]
+    c = [r for r in rows if r["invest_exist"] == "1" and not r["invest_rounds_max"].strip()]
+    assert not any(r["invest_exist"] not in ("0", "1", "") for r in rows)
+    return a, b, c
+
 def main():
     selftest()
     path = sys.argv[1] if len(sys.argv) > 1 else "repdem_basic.csv"
@@ -111,10 +150,12 @@ def main():
     print("\n-- rule-tuple changes within a country (reform vs re-coding) --")
     ch = rule_changes(rows)
     print(f"count: {len(ch)}")
-    for country, y0, k0, y1, k1 in sorted(ch, key=lambda x: x[3]):
-        print(f"  {country:<14} until {y0}: r1={RULE.get(k0[0],'none')} rounds={k0[1] or '-'}"
-              f"  ->  from {y1}: r1={RULE.get(k1[0],'none')} rounds={k1[1] or '-'} r2={RULE.get(k1[2],'-')}")
-    shared = collections.Counter(y1 for _, _, _, y1, _ in ch)
+    for country, y0, before, before_lbl, y1, after, after_lbl in sorted(ch, key=lambda x: x[4]):
+        print(f"  {country:<14} until {y0}: {before_lbl}")
+        print(f"  {'':<14} from {y1}: {after_lbl}")
+        if after["invest_comment"].strip():
+            print(f"  {'':<14} comment: {after['invest_comment'].strip()[:160]}")
+    shared = collections.Counter(y1 for _, _, _, _, y1, _, _ in ch)
     print("years shared by >=2 countries:", {y: n for y, n in shared.items() if n >= 2})
 
     print("\n-- votes whose 'for' is below the absolute threshold --")
@@ -126,6 +167,28 @@ def main():
               f"  abs {int(ab):>3}  rule={RULE.get(rule)}  seats={seats}")
     print(f"under a rule that REQUIRES absolute support: {len(illegal)}"
           f"   -> coding consistent: {len(illegal) == 0}")
+
+    print("\n-- a rule on the books that was never exercised --")
+    books, used, unused, by, miss, never = exercise_census(rows)
+    print(f"cabnets with an investiture rule coded: {len(books)} of {len(rows)}; "
+          f"with a recorded vote: {len(used)}; without: {len(unused)} "
+          f"({100.0 * len(unused) / len(books):.1f}%)")
+    for c in sorted(miss, key=lambda c: (-miss[c], c))[:12]:
+        print(f"  {c:<14} no vote in {miss[c]:>3} of {by[c]:>3} cabinets")
+    print("never exercised anywhere:", never)
+
+    print("\n-- investiture fields against each other --")
+    a, b, c = coding_consistency(rows)
+    print(f"  invest_exist=0 but rule1 says a vote exists: {len(a)}")
+    for r in a:
+        print(f"    {r['country_name']:<11} {r['cab_name']:<12} {r['year_in']}"
+              f"  rule1={RULE.get(r['invest_rule1'])}")
+    print(f"  invest_exist=0 but rounds_max set: {len(b)}")
+    for r in b:
+        print(f"    {r['country_name']:<11} {r['cab_name']:<12} {r['year_in']}"
+              f"  rounds={r['invest_rounds_max']} r2={RULE.get(r['invest_rule2'])}")
+    print(f"  invest_exist=1 but rounds_max blank: {len(c)} "
+          f"(normal: single-round rules leave it blank)")
 
     print("\n-- multi-round ladders --")
     for country, (n, seq) in sorted(ladders(rows).items()):
