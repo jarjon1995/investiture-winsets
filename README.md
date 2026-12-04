@@ -204,6 +204,58 @@ Journals page was opened, so each tally is a secondary transcription of the Jour
 Journals themselves. Nothing here is redistributed from any dataset: `canada.py` carries only the
 six numbers I read off two public parliamentary pages and their citations.
 
+## The ladder used: Spain ballot by ballot, `spain.py`
+
+The census above settles which rules have an easier rung. It cannot say whether anyone ever stood on
+it: REPDEM Basic has no per-round record. Spain can, because article 99 of the 1978 Constitution
+states both rungs — 176 of 350 on the first ballot, and 48 hours later *more for than against*, with
+abstentions leaving the denominator — and because the ballots are tabulated one figure per vote.
+
+`spain.py` transcribes all 26 investiture ballots from 1979 to 2023 (from the Spanish Wikipedia
+article *Investidura (España)*, rev. 171707629 CC BY-SA 4.0, as tabulated by sumomento.com, read
+5 Dec 2026), asserts that `for + against + abstain + absent = 350` on every row, and reproduces the
+publisher's own summary counts (26 votes, 14 investitures, 10 in the first vote) as a check rather
+than typing them.
+
+| result | count |
+|---|---|
+| nominations | 18 |
+| investitures | 14 |
+| carried on the hard rung (≥ 176) | 10 |
+| **carried only on the relaxed rung** | **4** |
+| ballots taken under the relaxed rule | 8 |
+| of those, still failing even it | 4 |
+
+So the easier rung installed a quarter of Spain's governments. What the ballot-pair deltas show is
+*how*, and it is not by winning over deputies:
+
+| nomination | first ballot | second ballot | Δ for | Δ against | Δ abstain |
+|---|---|---|---|---|---|
+| Calvo-Sotelo 1981 | 169–158–17 | 186–158–0 | +17 | 0 | −17 |
+| Zapatero 2008 | 168–158–23 | 169–158–23 | +1 | 0 | 0 |
+| **Rajoy 2016** | **170–180–0** | **170–111–68** | **0** | **−69** | **+68** |
+| Sánchez 2020 | 166–165–18 | 167–165–18 | +1 | 0 | 0 |
+
+Rajoy is the case. His *for* count did not move by a single vote between the two ballots; he was
+invested because 68 deputies stopped voting against and abstained instead. The relaxed rule did not
+produce agreement — it made the opposition unable to act, which is exactly the inversion the Swedish
+127-for confirmation showed and the census suggested. Two of the four sit one vote above a bare
+majority of votes cast (167 vs 165, 169 vs 158); and González 1989 met the hard threshold with zero
+margin, 176 exactly, in a chamber where 13 members were absent.
+
+The rung is also frequently not enough: four nominations failed both ballots and ran into the
+two-month clock and a new election (Sánchez March 2016, Rajoy August 2016, Sánchez July 2019,
+Feijóo September 2023). Having an escape hatch and having one that clears are different things.
+
+For the other four relaxed-rule countries, read rather than computed, and flagged as secondary:
+**Japan** has a run-off between the top two whenever nobody holds a majority of valid votes, and
+a Yomiuri account states four lower-house run-offs, Ōhira beating Fukuda in 1979 and Ishiba beating
+Noda on 11 November 2024 among them — so Japan is the one country of the five where the second rung
+certainly has been used, though its numbers are not in my file. **Poland** lowers its third round to a
+simple majority of votes with abstentions disregarded, and the source read states that since the 1997
+constitution every cabinet has been invested in the principal round — the relaxed rung exists and has
+gone unused in that period. Slovenia's record I did not reach.
+
 ## Limits, stated
 
 - The win-set fraction counts compositions, not political behaviour.
