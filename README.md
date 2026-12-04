@@ -160,6 +160,50 @@ bare rules remains open. Only one country in 434 columns mentions the no-confide
 Poland's note that under the 1992 "Small Constitution" the constructive vote of no-confidence was
 *optional*.
 
+## The negative side, answered in a bare-rule system: `canada.py`
+
+The open question the Swedish census could not close: has a confidence motion ever succeeded where
+the rule is a **majority present and voting** rather than a fixed number of the whole chamber? Canada
+answers it six times, because Westminster has no number at all — a motion carries when yeas exceed
+nays, abstainers and absentees simply leave the denominator, and the Speaker votes only to break a
+tie.
+
+`canada.py` takes the six defeats that the House of Commons' own procedure text calls
+"clear, uncontested question[s] of confidence" (tallies and Journals citations from lop.parl.ca,
+cross-checked against *Procedure and Practice* ch. 2) and asks one counterfactual: would each fall
+still be a fall under the Swedish rule, an absolute majority of total seats?
+
+| year | PM | tally | seats | absolute threshold | bare rule | absolute rule |
+|---|---|---|---|---|---|---|
+| 1926 | Meighen | 96–95 | 245 | 123 | falls | **survives** |
+| 1963 | Diefenbaker | 142–111 | 265 | 133 | falls | falls |
+| 1974 | Trudeau | 137–123 | 264 | 133 | falls | falls |
+| 1979 | Clark | 139–133 | 282 | 142 | falls | **survives** |
+| 2005 | Martin | 171–133 | 308 | 155 | falls | falls |
+| 2011 | Harper | 156–145 | 308 | 155 | falls | falls (by one vote) |
+
+Two of the six falls exist only because the rule counts votes cast, and a third sat one vote from the
+strict threshold. So the counting rule — not the size of the opposition — decided a third of a
+century of Canadian minority government endings.
+
+The mechanism is the sign on abstention. In Sweden an abstainer helps the government (175 yes are
+needed). In Canada an abstainer only shrinks the denominator: Clark fell in December 1979 with five
+Social Credit abstentions and three absent Tories, on 139 yeas against the 142 that 282 seats
+demand. Under Sweden's rule he would still have been prime minister.
+
+The tie, twice, sixty years apart, and the Speaker's casting vote decided both — in 1926 the censure
+carried 96–95, which the Wikipedia table prints as 95–94 plus the Speaker's yea; in May 2005 Martin's
+budget bill tied 152–152 and Speaker Milliken cast *for* the government (153–152), buying him six more
+months. Same instrument, opposite signs, as Sweden 2021 (removed 181–109, reinstated with 173 against
+because 173 < 175). A tie-breaking vote and a threshold are the same object wearing different clothes.
+
+Limits kept: the 1926 tally is printed two ways in the sources read and both are in the file — the
+finding does not depend on which is right, since neither reaches 123. Seat totals come from the
+House of Commons' own Appendix 12 and from the election pages of a secondary encyclopaedia; no
+Journals page was opened, so each tally is a secondary transcription of the Journals rather than the
+Journals themselves. Nothing here is redistributed from any dataset: `canada.py` carries only the
+six numbers I read off two public parliamentary pages and their citations.
+
 ## Limits, stated
 
 - The win-set fraction counts compositions, not political behaviour.
