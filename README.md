@@ -70,10 +70,39 @@ page, and asserts that every row sums to 349. Threshold 175 yes. It fired once: 
 Löfven removed 181–109 — and nine days later he was re-elected because the investiture vote drew
 173 against, one below the number needed to block. Two other declarations failed by exactly one
 seat: Fälldin, October 1980 (174), Johansson, June 2022 (174). A single-number rule with no fallback
-round converts "one short" into nothing at all. Four countries (Spain, Japan, Slovenia, Poland) run a
-two-round ladder — absolute support, then plurality — which is the escape hatch Sweden's 1954–72
-commissions examined and refused on purpose, so that abstention would count as tolerance from the
-first vote.
+round converts "one short" into nothing at all.
+
+## The ladder census: how many rules actually have a fallback round
+
+`invest_votes.py` reads the investiture **rule** itself across the 33 democracies and the 1,153
+cabinets, and answers two questions my earlier note only asserted:
+
+- **Thirteen countries allow more than one investiture round**, but only **five relax the threshold
+  at a later round**: Germany (abs → abs → plurality among options, Basic Law Art. 63), Japan,
+  Poland, Slovenia, Spain (abs → … → plurality). My earlier sentence named four countries and
+  described Slovenia and Poland as two-round; they run three rounds, and Germany — the model the
+  Swedish commissioners were arguing about — was missing entirely.
+- In the other **eight** multi-round countries every round carries the **same** threshold
+  (Bulgaria, Estonia, Lithuania, Romania, Slovakia, Sweden, United Kingdom; Portugal has blanks in
+  rounds 2–3). A ladder there is not an escape hatch; it is permission to vote again.
+
+That distinction is the one that matters for the seam: the 174-yes votes in Sweden had nowhere to go
+not because Sweden lacks rounds (it codes four) but because all four ask the same question.
+
+The same script also settles a coding worry I had flagged. It tests, over all **515** recorded
+investiture votes, whether any vote's `for` count falls below the absolute threshold while the rule
+*requires* absolute support: **zero do**. The four votes that do fall short (Italy Fanfani VI 1987;
+Sweden Ullsten 1978, Löfven I 2014, Löfven II 2019) are all under a plurality or
+no-majority-against rule, which permits exactly that. So the rule coding and the vote counts are
+mutually consistent across the dataset — a check, not a proof.
+
+And the open question "reform or re-coding": changes of the rule tuple inside a country number **ten**
+in the whole file, and seven of them are the *first appearance* of any investiture rule (Sweden 1976,
+Spain 1979, Bulgaria 1991, Romania 1992, Poland 1993, Slovakia 1994, Finland 1995, Netherlands 2012
+are new rules on new or newly recorded constitutions; the Netherlands and Finland move from "no
+investiture vote" to plurality). Only **one** is a mid-series change of an existing rule: Belgium,
+plurality → no-majority-against, effective with the cabinets of 1995. The 1995 pair is Belgium and
+Finland; the coincidence is two separate events, not a wave.
 
 ## Limits, stated
 
@@ -82,7 +111,10 @@ first vote.
   its variance is.
 - The rule classifications for the 33 democracies come from the REPDEM (Representative Democracy
   Data Archive) codebook read in December 2026; that dataset is **not** redistributed here, and its
-  own terms were not re-checked for republication. Look at `invest_rule1` there.
+  own terms were not re-checked for republication. `invest_votes.py` takes the CSV path as an
+  argument and reads `invest_rule1..4`, `invest_rounds_max`, `form_invest_pro/con/abs` from it.
+- `invest_votes.py` takes the modal rule per round across a country's cabinets; where a country's
+  later rounds are blank in the data (Portugal) it prints `?` rather than guessing.
 - The 2021 re-election counts in `sweden.py` come from a headline, not from the opened article or a
   parliamentary record — flagged in the source comment as headline-grade.
 - Priority: the complementarity identity above is trivial enough that it is almost certainly stated
