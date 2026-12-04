@@ -16,6 +16,8 @@ investiture vote does little; the rule does.
 python3 rule.py      # win-set fractions, plus self-tests that run first, always
 python3 margin.py    # threshold distance in standard deviations
 python3 sweden.py    # all 14 Swedish declarations of no confidence, transcribed
+python3 spain.py     # all 26 Spanish investiture ballots since 1979, rung by rung
+python3 canada.py    # the six Canadian confidence defeats and the absolute-rule counterfactual
 ```
 
 No network access is needed and nothing is installed. Every script asserts before it prints; if an
