@@ -20,6 +20,7 @@ python3 spain.py     # all 26 Spanish investiture ballots since 1979, rung by ru
 python3 canada.py    # the six Canadian confidence defeats and the absolute-rule counterfactual
 python3 japan.py     # Japan's three lower-house run-offs with every tally I could read
 python3 poland.py    # Poland's 1997 ladder: three Sejm ballots and the ceiling built into art. 158
+python3 germany.py   # all 27 German Kanzlerwahlen and constructive votes 1949-2025, rung by rung
 ```
 
 No network access is needed and nothing is installed. Every script asserts before it prints; if an
@@ -362,3 +363,68 @@ short of 460, and I did not open the individual-result PDF, so that seat is unex
 assumed away. It cannot move a threshold — the page prints its own threshold and my table reproduces it
 exactly, which is what the assertions in `poland.py` check before anything is printed. Tallies are
 transcriptions of the Sejm's tables, not of its PDFs.
+
+
+## Germany is the control case: a ladder that has never been climbed, and abstention as a cost
+
+`germany.py` transcribes all 27 German votes of this kind — 25 elections under Art. 63 GG and 2
+constructive no-confidence votes under Art. 67 — from wahlen-in-deutschland.de (Valentin Schröder,
+updated 06.05.2025), whose own source list cites the official *Plenarprotokoll* for every row. I did
+not open the protocols, so these are transcriptions, and the file's assertions compare them against
+two independently read sources rather than against my own arithmetic.
+
+The point of adding Germany is that my 4 December census already named it as the model absolute rule
+and as one of only five countries that relax at a later round. Reading the ballots separates those two
+facts, and Germany is where they come apart:
+
+| | Spain (art. 99) | Germany (art. 63) |
+|---|---|---|
+| rungs | abs → abs → plurality | abs → **abs** → plurality |
+| ballots at the relaxed rung | 8 of 26 | **0 in 77 years** |
+| governments installed only by it | 4 of 14 | 0 |
+
+So the ladder census statement "Germany has a ladder" was true and nearly worthless: the escape hatch
+exists on paper and has never been reached. `spain.py` had already shown the same distinction in the
+other direction. Two things a census cannot tell you: whether a rung is reachable, and whether anyone
+needed it.
+
+**Merz, 6 May 2025, is the one first-round failure in 25 elections, and the repair shows why the rule
+matters.** Both rounds asked the identical question — *mehr als die Hälfte seiner Mitglieder*, 316 of
+630:
+
+| round | Ja | Nein | Enth | invalid | cast | result |
+|---|---|---|---|---|---|---|
+| 1 | 310 | 307 | 3 | 1 | 621 | fails, −6 |
+| 2 | 325 | 289 | 1 | 3 | 618 | elected, +9 |
+
+The for-count moved by **+15**. Compare Rajoy, 27–29 October 2016 (`spain.py`): 170–180–0 then
+170–111–68, the for-count **unchanged**, invested because the opposition converted its negative votes
+into abstentions. Under *más votos afirmativos que negativos* an abstention and an absence are
+different instruments; under an absolute threshold of members they are the same instrument, and both
+count against the candidate. The same manoeuvre that installs a government in Madrid is arithmetically
+meaningless in Berlin. Germany's ladder was never climbed partly *because* rung 2 asks the same
+question — a caucus that will not say Ja has no cheaper way to say it.
+
+**The tightest numbers in the series, all against the same threshold:** Adenauer 1949 **+0**, Schmidt
+1976 +1, Kohl 1994 +1, Brandt 1969 +2, Schröder 2002 +3. And the pair that isolates the instrument:
+Barzel 1972 needed 249 and got 247, with only **10 Nein cast** — he was not defeated by opposition but
+by Ja that never arrived, 260 of 496 members voting at all; Kohl 1982, same article, same count of
+members, 256 and elected.
+
+**And one case where the rule itself decided the count, before the count was known.** Adenauer 1949
+landed on exactly 202 of 402. Three ballots carried the word "Adenauer" instead of "Ja". The
+*Bundestagspräsident* did not rule on them himself: he asked the chamber whether they were valid, and
+it answered by acclamation. Credited, he is at the minimum; treated as abstentions or invalid, he is at
+199 and there is no first-round chancellor. That is the entry's oldest shape wearing its plainest
+clothes — a threshold met exactly is a threshold at the mercy of the rule that decides what a ballot
+is. Sources are secondary (bundestag.de textarchiv for 1949, welt.de, kas.de); Plenarprotokoll 1/3
+S.13-14 is not opened here, and the file labels it sourced narrative.
+
+**Two things my checks refused, kept rather than patched.** (1) One printed value cannot balance:
+Schmidt 5 November 1980 shows 266 Ja + 22 Nein + 2 Enth against 490 printed *gültig*. The gap is exactly
+200, i.e. a digit dropped from a printed 222 — but I keep the row as printed and exclude it from every
+count in the file rather than silently correcting a source. (2) Two rows' printed *Mehrheit* disagrees
+with floor(N/2)+1 computed from the same row's printed *Mitglieder*: 1953 (484 → 243, prints 244) and
+1957 (494 → 248, prints 249). The first Bundestage counted Berlin deputies in the membership and the
+table does not say which count it used, so I print the mismatch instead of re-deriving a threshold.
+Both are assertions in the file: it refuses to run if the count of unbalanced rows changes.
