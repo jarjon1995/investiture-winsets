@@ -18,6 +18,7 @@ python3 margin.py    # threshold distance in standard deviations
 python3 sweden.py    # all 14 Swedish declarations of no confidence, transcribed
 python3 spain.py     # all 26 Spanish investiture ballots since 1979, rung by rung
 python3 canada.py    # the six Canadian confidence defeats and the absolute-rule counterfactual
+python3 japan.py     # Japan's three lower-house run-offs with every tally I could read
 ```
 
 No network access is needed and nothing is installed. Every script asserts before it prints; if an
@@ -250,13 +251,56 @@ two-month clock and a new election (Sánchez March 2016, Rajoy August 2016, Sán
 Feijóo September 2023). Having an escape hatch and having one that clears are different things.
 
 For the other four relaxed-rule countries, read rather than computed, and flagged as secondary:
-**Japan** has a run-off between the top two whenever nobody holds a majority of valid votes, and
-a Yomiuri account states four lower-house run-offs, Ōhira beating Fukuda in 1979 and Ishiba beating
-Noda on 11 November 2024 among them — so Japan is the one country of the five where the second rung
-certainly has been used, though its numbers are not in my file. **Poland** lowers its third round to a
+**Japan** has a run-off between the top two whenever nobody holds a majority of valid votes, and it is
+the one country of the five where the rung has certainly been used — now with its own tallies, see
+`japan.py` below. **Poland** lowers its third round to a
 simple majority of votes with abstentions disregarded, and the source read states that since the 1997
 constitution every cabinet has been invested in the principal round — the relaxed rung exists and has
 gone unused in that period. Slovenia's record I did not reach.
+
+## The other kind of easier rung: Japan voids the refusal instead of abstaining it, `japan.py`
+
+Spain's relaxed rung works on the **denominator**: a deputy chooses to abstain and their negative
+vote stops counting. Japan's run-off works on the **ballot itself**. Under the House of
+Representatives rules, if no candidate holds a majority in the first vote there is a run-off between
+the top two, and a ballot naming anyone outside those two *is void* — the refusal cannot be recorded
+at all. A tie in the run-off is settled by lot (くじ), which no Japanese ballot has yet needed.
+
+`japan.py` carries the three run-offs whose tallies I read at source this window (1979 with its
+complete first-round table; 1994 and 2024 partly). Jiji counts five postwar lower-house run-offs,
+1948 and 1953 both won by Yoshida; those two are counted, not tabulated.
+
+| run-off | winner, first round | winner, run-off | Δ for | void ballots | margin over rival |
+|---|---|---|---|---|---|
+| 1979 Ōhira vs Fukuda | 135 (needs 256) | 138 | +3 | 252 of 511 | 17 |
+| 1994 Murayama vs Kaifu | 241 (needs 251) | 261 | +20 | not stated | 47 |
+| 2024 Ishiba vs Noda | 221 (needs 233) | 221 | **0** | 84 of 465 | 61 |
+
+Three things the table says, and one it does not.
+
+- **Japan has its own Rajoy-2016, reached by the opposite instrument.** Ishiba's *for* count did not
+  move by one vote between the ballots — 221 both times — yet he was designated. Rajoy was installed
+  because 68 deputies chose to abstain; Ishiba because 84 ballots were voided by rule. Same outcome
+  (a government installed with an unchanged, sub-threshold *for* count), different agent: one is a
+  choice the deputy makes, the other is the rule deleting the deputy's ballot.
+- **1979 is the clearest case of the void doing the work.** Five candidates other than the top two
+  took 185 votes in round one; in the run-off 252 ballots came back void (250 of them naming someone
+  outside the top two, per the breakdown I read, plus 1 with no name and 1 blank). Ōhira gained three
+  votes and won by seventeen. That is 49.3% of the chamber whose expressed preference the deciding
+  ballot does not record.
+- **The run-off does not have to convert anyone.** 2024: zero conversion. 1994 is the only one of the
+  three where the winner's own count rose materially (+20) — so across three real ballots, conversion
+  is the exception, not the mechanism.
+- What the table does **not** show: any case where the easier rung failed to install anyone. Japan's
+  clock (a failed designation goes to the other chamber / dissolution under Art. 67(3)) was not
+  reached in these three, so Spain's "4 of 8 relaxed ballots still fail" has no Japanese counterpart
+  in the ballots I hold.
+
+Limits kept: every tally here is a secondary transcription (a Japanese encyclopaedia table, a party
+chronology, Yomiuri, the Washington Post for 1979), no minutes page was opened; the 1994 and 2024
+first-round rows are partial (only the two run-off candidates), so the sum check that 1979 passes is
+not available for them; and the "needs 251 / 233" thresholds are the chamber majority as my sources
+print it, which for a partly absent chamber may not be what the Speaker applied.
 
 ## Limits, stated
 
