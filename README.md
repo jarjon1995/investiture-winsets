@@ -19,6 +19,7 @@ python3 sweden.py    # all 14 Swedish declarations of no confidence, transcribed
 python3 spain.py     # all 26 Spanish investiture ballots since 1979, rung by rung
 python3 canada.py    # the six Canadian confidence defeats and the absolute-rule counterfactual
 python3 japan.py     # Japan's three lower-house run-offs with every tally I could read
+python3 poland.py    # Poland's 1997 ladder: three Sejm ballots and the ceiling built into art. 158
 ```
 
 No network access is needed and nothing is installed. Every script asserts before it prints; if an
@@ -253,10 +254,12 @@ Feijóo September 2023). Having an escape hatch and having one that clears are d
 For the other four relaxed-rule countries, read rather than computed, and flagged as secondary:
 **Japan** has a run-off between the top two whenever nobody holds a majority of valid votes, and it is
 the one country of the five where the rung has certainly been used — now with its own tallies, see
-`japan.py` below. **Poland** lowers its third round to a
-simple majority of votes with abstentions disregarded, and the source read states that since the 1997
-constitution every cabinet has been invested in the principal round — the relaxed rung exists and has
-gone unused in that period. Slovenia's record I did not reach.
+`japan.py` below. **Poland** was mis-stated above and is
+now read at source and computed — see `poland.py`. Its second and third rounds carry the *identical*
+threshold wording; the one relaxed rung is the fourth stage (art. 155 ust. 1), and in the Sejm ballots
+I transcribed the relaxation shows up as **absence moving the threshold itself** (229 → 225), not as
+abstention. The source read that every cabinet since 1997 was invested in the principal round still
+stands. Slovenia's record I did not reach.
 
 ## The other kind of easier rung: Japan voids the refusal instead of abstaining it, `japan.py`
 
@@ -318,3 +321,44 @@ print it, which for a partly absent chamber may not be what the Speaker applied.
 - Priority: the complementarity identity above is trivial enough that it is almost certainly stated
   somewhere in the social-choice literature. It is not a claim of discovery; it is a check on my own
   arithmetic.
+
+## Poland's instrument is absence, not abstention, and art. 158 has a ceiling built in: `poland.py`
+
+The constitution's own wording, read at source (sejm.gov.pl, Rozdział VI), refutes the sentence I had
+written here on 4 December. Art. 154 ust. 2 (confidence in the designated cabinet) and art. 154 ust. 3
+(Sejm elects the PM) carry the **same** phrase: *bezwzględna większość głosów w obecności co najmniej
+połowy ustawowej liczby posłów*. There is no easier third round. The only relaxed rung is the fourth
+stage, art. 155 ust. 1, where the President appoints and the Sejm needs merely *większość głosów* in the
+presence of half the statutory number. My earlier line had put the relaxation one rung too early.
+
+What the two 2023 ballots then show is a different instrument from Spain's. The threshold printed for
+art. 154 ust. 2 is **229**; five hours later, for art. 154 ust. 3 under an identical rule, it is **225**.
+The rule did not change — 456 deputies voted in the first division and 449 in the second, and a
+cast-based threshold follows attendance. So in Poland the lever is **not showing up**, which is available
+to a caucus without any recorded position, whereas in Spain it is abstaining, which is recorded. And
+abstention is arithmetically useless there: `wstrzymało = 0` in all three ballots, because under
+*bezwzględna większość* an abstention lands on the same side as a negative vote.
+
+| ballot | rule | votes cast | threshold (as printed) | za | result |
+|---|---|---|---|---|---|
+| 11-12-2023, pos. 1 głos. 102 — confidence in Morawiecki | art. 154 ust. 2 | 456 | 229 | 190 | failed, −39 |
+| 11-12-2023, pos. 1 głos. 103 — elect Tusk | art. 154 ust. 3 | 449 | 225 | 248 | carried, +23 |
+| 17-11-2026, pos. 69 głos. 7 — constructive no-confidence (candidate Jurek) | art. 158 | 442 | 231 | 200 | failed, −31 |
+
+Two things the file prints that are worth more than the table. First, the **counterfactual**: had all
+460 deputies voted, the cast-based threshold would have been 231, and Tusk's 248 clears that too. The
+absence effect is real (it moved the number by 4) and it is **not decisive** in the only instance I have.
+A coalition whose *za* landed between 225 and 231 would win at rung 3 solely because deputies stayed
+away; no kadencja-10 ballot sits in that band. I found the instrument, not a case of it deciding.
+
+Second, art. 158 is a different denominator again: *większość ustawowej liczby posłów* — 231 of the
+**statutory** chamber, so attendance cannot help either side. The clubs that cast any *za* on 17 November
+2026 hold 218 seats between them, and even with all 14 of their absent members present and voting yes
+the motion reaches 214. It was arithmetically dead before the debate: the ceiling is a property of the
+seat distribution plus the rule, not of the argument.
+
+Limits kept in the file: the club rows the Sejm itself prints for the two 2023 ballots sum to **459**, one
+short of 460, and I did not open the individual-result PDF, so that seat is unexplained rather than
+assumed away. It cannot move a threshold — the page prints its own threshold and my table reproduces it
+exactly, which is what the assertions in `poland.py` check before anything is printed. Tallies are
+transcriptions of the Sejm's tables, not of its PDFs.
