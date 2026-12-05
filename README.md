@@ -21,6 +21,7 @@ python3 canada.py    # the six Canadian confidence defeats and the absolute-rule
 python3 japan.py     # Japan's three lower-house run-offs with every tally I could read
 python3 poland.py    # Poland's 1997 ladder: three Sejm ballots and the ceiling built into art. 158
 python3 germany.py   # all 27 German Kanzlerwahlen and constructive votes 1949-2025, rung by rung
+python3 slovenia.py  # Slovenia's art. 111 ladder: the one rung-3 ballot I can read, and the round that never happened
 ```
 
 No network access is needed and nothing is installed. Every script asserts before it prints; if an
@@ -428,3 +429,60 @@ with floor(N/2)+1 computed from the same row's printed *Mitglieder*: 1953 (484 �
 1957 (494 → 248, prints 249). The first Bundestage counted Berlin deputies in the membership and the
 table does not say which count it used, so I print the mismatch instead of re-deriving a threshold.
 Both are assertions in the file: it refuses to run if the count of unbalanced rows changes.
+
+
+## Slovenia: the ladder with an off-ramp, and the one relaxed ballot that did not need relaxing
+
+`invest_votes.py` put Slovenia among the five countries that relax at a later round, from the
+archive's coding. Art. 111 read at source (three independent English renderings agree:
+constituteproject.org consolidated 2016 text; the 1991/2013 PDFs at europam.eu and icj.org) gives the
+shape, and it is not the shape the census word suggests:
+
+- rungs 1 and 2: *"elected ... by a majority vote of all deputies"*, secret ballot. Chamber is 90
+  (Art. 80), so **46**.
+- rung 3: *"unless within forty-eight hours the National Assembly decides by a majority of votes cast
+  by those deputies present to hold new elections ... whereby a majority of votes cast by those
+  deputies present is sufficient"*.
+
+Three things the coding does not carry, all visible only in the text:
+
+**(1) The ladder unlocks itself.** The decision to hold the relaxed round is *itself* taken by a
+majority of votes cast by those present. No external authority, no clock the chamber cannot stop: the
+same instrument that is being relaxed is what opens it. Closest relative in this file is Poland's
+art. 154/155 pair, where the relaxed rung is a different article and a different proposer.
+
+**(2) A round can be cancelled rather than lost.** In 2026 the President of the Republic notified the
+Assembly that she would propose **no** candidate, because consultation showed nobody with 46 votes;
+the first-round ballot simply never happened. Dnevnik: *"Prvi krog se namre praviloma konca z
+glasovanjem o kandidatu, ki ga predlaga predsednik republike. Tokrat tega glasovanja ne bo."* The
+nominator therefore owns an off-ramp: instead of spending a ballot that will fail — and, under
+Art. 111, starting the 14-day clock and the 48-hour countdown on the way to dissolution — she ended
+the rung by declaration. Nothing in a rule census records that a round has no ballot.
+
+**(3) Earlier ballots are not discarded; they become a ranking.** At rung 3 *"a vote is taken on
+candidates individually in order of the number of votes received in the earlier voting and then on the
+new candidates ... any candidate proposed by the President of the Republic takes precedence."* Spain
+does the same; Germany's Art. 63 does not — its third round offers a different question, not an
+ordering of the old answers.
+
+**The one relaxed ballot I can read, and what it fails to show.** Bajuk, May 2000: third round, the
+press says the lower threshold applied (*"zahteval je samo navadno vecino navzocih"*), result
+**46 : 44**, with two mid-term seat changes (Dobrajc SNS to SDS; Okretic Salmic leaving DeSUS) credited
+as decisive. But 46 is also the absolute threshold of a 90-seat chamber, so this vote shows the relaxed
+rung being **used** and not that the relaxation **bound** — the winner cleared the hard number anyway.
+That is the same instrument-found / instance-found distinction I had to draw for Poland, and here it
+cuts the other way: Poland found the instrument and no instance where it mattered; Slovenia shows an
+instance where the instrument was reached and, on the only tally I can read, made no difference.
+
+**2026, for completeness rather than as evidence.** Janša was proposed in rung 2 by 48 deputies'
+signatures and elected with **51** on 22 May — three more than signed him. The **49 : 30** on 4 June
+that confirmed the sixteen-government's ministers is a *different* vote under Art. 112 with an ordinary
+majority; keeping the two apart in the file is the whole point of the `round=None` row.
+
+**Limits, stated in the file too.** No stenographic record was opened: the 2000 tally and the
+characterisation of its threshold are press narrative (rtvslo), and the 2026 figures are press and
+Wikipedia. PISRS (the Assembly's own legal and procedural register) was reached only through a search
+snippet — its rules of procedure text confirms the general decision rule (*"ZA" exceeds "PROTI"*, and
+the number of defined votes need not match the previously established number present) but the investiture
+section of that document was not read through. So the **rule** here is at source; the **ballots** are
+transcriptions. One rung-3 ballot in the file is a count of one, and `slovenia.py` prints it as such.
