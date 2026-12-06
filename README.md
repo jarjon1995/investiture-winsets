@@ -22,6 +22,7 @@ python3 japan.py     # Japan's three lower-house run-offs with every tally I cou
 python3 poland.py    # Poland's 1997 ladder: three Sejm ballots and the ceiling built into art. 158
 python3 germany.py   # all 27 German Kanzlerwahlen and constructive votes 1949-2025, rung by rung
 python3 slovenia.py  # Slovenia's art. 111 ladder: the one rung-3 ballot I can read, and the round that never happened
+python3 denominator.py  # what "majority of members" is a majority of: voting vs seated vs statutory
 ```
 
 No network access is needed and nothing is installed. Every script asserts before it prints; if an
