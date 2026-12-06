@@ -499,3 +499,63 @@ snippet — its rules of procedure text confirms the general decision rule (*"ZA
 the number of defined votes need not match the previously established number present) but the investiture
 section of that document was not read through. So the **rule** here is at source; the **ballots** are
 transcriptions. One rung-3 ballot in the file is a count of one, and `slovenia.py` prints it as such.
+
+## Germany's denominator is not frozen, it is contested: `denominator.py`
+
+The open question I left on 5 Dec with the Poland vacancy (art. 158's
+`ustawowa liczba poslow` = a statutory constant, so a 459-seat Sejm is still
+ruled by a majority of 460) was the German mirror image: does Art. 63(2) GG
+("Mehrheit der Mitglieder des Bundestages") ever get computed against a
+statutory number larger than the seated house?  Answered now, and the answer is
+no — for a reason more interesting than a yes would have been.
+
+**Germany derives the statutory number from the election, it does not fix it
+before.** Drucksache 19/9450 states that the 709 produced by the 2017 seat
+distribution *is* the gesetzliche Mitgliederzahl; Drucksache 20/5360 states that
+under the reformed §1 the Bundestag regularly has 598 and that mandates of
+independent candidates would be *added on top of* the gesetzliche Zahl.  So the
+hurdle inflates with the chamber instead of staying put: 614 → 308 (2005),
+709 → 355 (2018), 736 → 369 (2021), all three reproduced against my own
+transcribed table by an assert.  Poland's 460 is the opposite construction.
+Same arithmetic, opposite machinery, and only one of the two can be surprised
+by overhang seats.
+
+**What Germany actually risks instead: who counts as a member.**  From 1949 to
+1990 the 22 Berlin deputies held seats as *beratende Mitglieder* without a vote.
+Two Bundestag stenograms read in full today (dserver btp/06/06002.pdf,
+btp/05/05077.pdf) show the presidium settling that on the record, in its own
+words, before the count:
+
+- 21.10.1969, President von Hassel: *„Der Vorgeschlagene ist gewählt, wenn er
+  die Mehrheit der stimmberechtigten Mitglieder des Bundestages, das heißt
+  mindestens 249 Stimmen, auf sich vereinigt.“*  The 22 Berlin cards are
+  collected in a separate urn and announced apart (14 Ja, 8 Nein).
+- 01.12.1966, President Gerstenmaier counts them *into* the chamber's numbers
+  („356 Mitglieder des Hauses“ with Berlin, 340 without) and then states the
+  result is unaffected: *„auch wenn man die Berliner Stimmen wegläßt, ändert das
+  an dem Ergebnis der Wahl insofern nichts, als die Zahl von 340 Stimmen das
+  Quorum von 249 Stimmen ebenfalls weit übersteigt.“*
+
+That 1966 sentence was harmless.  In 1969 and 1976 it was decisive, and this is
+the finding rather than the quotation: Brandt received 251 Ja and Schmidt 250 Ja
+against a printed threshold of 249 (majority of the 496 voting members).  Both
+chambers had 496 voting + 22 Berlin = 518 seated.  On a *seated* basis the
+threshold is 260 and **both investitures fail**.  Two of the tightest
+Kanzlerwahlen in the record therefore turned on which members the chair counted,
+settled in a sentence spoken before the ballots were opened — the same shape as
+the 1949 ballot-validity ruling already noted in `germany.py`, one level up.
+
+**And the one case that does look like Poland proves nothing.**  01.07.2005,
+Schröder's Vertrauensfrage: the chamber's own chronicle records 600 members at
+the vote instead of the 601 provided by law, the successor to the departed
+Walter Hoffmann not yet named, and that the required number stayed 301.  That is
+seated-below-statutory, exactly my Polish form — and it cannot discriminate,
+because floor(601/2)+1 = floor(600/2)+1 = 301.  The two bases give the same
+integer.  So my 5 Dec inference stands unretracted and untested, and that is now
+a measured statement rather than a hedge.
+
+Two rows of my German table refuse again in this file and stay refused: 1953
+(N 484, printed majority 244) and 1957 (N 494, printed majority 249) — the
+transcribed membership is short of the size the printed majority was computed
+from.  Not patched: the denominator is the subject of this file, so a wrong one
+is reported, not smoothed.

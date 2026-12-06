@@ -17,6 +17,13 @@ on 8 ballots and installed 4 governments with it; Germany has installed zero.
 So the two countries separate the two things my census kept folding together:
 having a ladder, and using it.
 
+See denominator.py for the two rows this table refuses (1953, 1957: printed
+membership short of the size the printed majority was computed from) and for the
+1969/1976 voting-vs-seated denominator, where the N below is the count of
+MEMBERS WITH A VOTE: the 22 Berlin beratende Mitglieder were excluded by the
+presiding officer on the record (btp/06/06002: "mindestens 249 Stimmen"), which
+made the difference in both Brandt 1969 (251 Ja) and Schmidt 1976 (250 Ja).
+
 Four checks are asserted below as printed comparisons, not as conclusions:
   C1  Ja + Nein + Enthaltung == printed Gueltig, and Gueltig + Ungueltig ==
       printed Abgegeben.  Two rows refuse: one printed value is a digit-short
