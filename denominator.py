@@ -68,6 +68,16 @@ Protocol PDFs were reached through search-result text, not opened end to end, so
 the quoted sentences are as the index/preview shows them; that is stated rather
 than hidden.
 
+UPDATED in the same window, by voting.py, on two points this file got too
+narrow.  (a) The voting basis is NOT a presidium improvisation of 1969: the
+sentence 'Die absolute Mehrheit der stimmberechtigten Abgeordneten betraegt N
+Stimmen' is the standing formula in every investiture protocol read (1953,
+1957, 1961, 1965, 1969, 1976, 1980), and the Berlin members were separated
+physically at the urn - a second urn - rather than subtracted afterwards.
+(b) The two refused rows below are explained: the tally table's membership
+column is short by exactly 3 in both (documented chamber 487 and 497, and
+maj(487)=244, maj(497)=249, i.e. the printed majority is the right one).
+
 Checks are asserted, not printed as conclusions.
 """
 
@@ -147,13 +157,16 @@ def main() -> None:
         f"(= maj({n+1}) or maj({n+3}))" for (d, c, n, m, printed) in mismatches))
     print("    A membership figure on one side of each pair is wrong. Reported, because")
     print("    the denominator is exactly what this file is about.")
+    print("    CLOSED in voting.py: documented chamber 487 / 497, majority as printed,")
+    print("    membership column short by exactly 3 in both rows.")
 
     print("\nCONTRAST, the entry's point: Poland art. 158 sets 460 in the constitution,")
     print("    so a 459-seat chamber is ruled by a number no seat fills (231 votes where")
     print("    a seated basis gives 230). Germany sets no such constant: the statutory")
     print("    number is derived from the election, so it inflates with the chamber")
     print("    (736 -> 369). The German risk is not a frozen denominator but a contested")
-    print("    one - who counts as a member - settled by the chair's sentence in 1969.")
+    print("    one - who counts as a member - settled before the count, at two urnes,")
+    print("    by the standing formula in every protocol (see voting.py).")
 
 
 if __name__ == "__main__":

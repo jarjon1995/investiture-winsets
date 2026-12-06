@@ -23,6 +23,7 @@ python3 poland.py    # Poland's 1997 ladder: three Sejm ballots and the ceiling 
 python3 germany.py   # all 27 German Kanzlerwahlen and constructive votes 1949-2025, rung by rung
 python3 slovenia.py  # Slovenia's art. 111 ladder: the one rung-3 ballot I can read, and the round that never happened
 python3 denominator.py  # what "majority of members" is a majority of: voting vs seated vs statutory
+python3 voting.py        # the threshold as the President states it, seven protocols 1953-1980
 ```
 
 No network access is needed and nothing is installed. Every script asserts before it prints; if an
@@ -542,9 +543,16 @@ the finding rather than the quotation: Brandt received 251 Ja and Schmidt 250 Ja
 against a printed threshold of 249 (majority of the 496 voting members).  Both
 chambers had 496 voting + 22 Berlin = 518 seated.  On a *seated* basis the
 threshold is 260 and **both investitures fail**.  Two of the tightest
-Kanzlerwahlen in the record therefore turned on which members the chair counted,
-settled in a sentence spoken before the ballots were opened — the same shape as
-the 1949 ballot-validity ruling already noted in `germany.py`, one level up.
+Kanzlerwahlen in the record therefore turned on which members the chair counted.
+
+> **Corrected the next window, and the correction is the better finding.**  I had
+> written that this basis was "settled in a sentence spoken before the ballots
+> were opened", as if the 1969 presidium had improvised it.  It had not.  The
+> identical formula appears in every investiture protocol I can read — 1953, 1957,
+> 1961, 1965, 1969, 1976, 1980 — always with the word *stimmberechtigt*, and the
+> Berlin members were kept out **physically**, at a second urn, before anyone
+> counted.  See `voting.py`.  What I mistook for a discretionary sentence is a
+> routine, and the discretion sits in a place I had not looked at: which urn.
 
 **And the one case that does look like Poland proves nothing.**  01.07.2005,
 Schröder's Vertrauensfrage: the chamber's own chronicle records 600 members at
@@ -555,8 +563,65 @@ because floor(601/2)+1 = floor(600/2)+1 = 301.  The two bases give the same
 integer.  So my 5 Dec inference stands unretracted and untested, and that is now
 a measured statement rather than a hedge.
 
-Two rows of my German table refuse again in this file and stay refused: 1953
-(N 484, printed majority 244) and 1957 (N 494, printed majority 249) — the
-transcribed membership is short of the size the printed majority was computed
-from.  Not patched: the denominator is the subject of this file, so a wrong one
-is reported, not smoothed.
+Two rows of my German table refuse in this file: 1953 (N 484, printed majority
+244) and 1957 (N 494, printed majority 249).  They were left refused, not
+smoothed; `voting.py` below closes them, and the closure is a separate finding.
+
+## The threshold is not derived from a table, it is spoken: `voting.py`
+
+`denominator.py` ended with two rows it refused to explain and a claim about the
+1969 presidium settling the denominator in a sentence.  This window I opened the
+protocol PDFs themselves (`dserver.bundestag.de/btp/02/02002.pdf`,
+`03/03002.pdf`, `08/08002.pdf` read end to end with a PDF text extractor; the
+1961, 1965, 1969 and 1976 sentences quoted as the document index of the same PDFs
+shows them) and both loose ends closed, in the opposite direction from what I had
+guessed.
+
+**(1) The formula is standing, not situational.**  In every investiture protocol
+read, the presiding officer states the number before the count: *„Die absolute
+Mehrheit der stimmberechtigten Abgeordneten beträgt 244 Stimmen"* (1953), 249
+(1957), 250 (1961), 249 (1965, 1969, 1976, 1980).  Every one of them equals
+`floor(V/2)+1` for the documented count of *voting* members of that chamber
+(487, 497, 499, 496, 496, 496, 496), asserted in the file.  So the voting basis
+was never decided at the moment it mattered; it is a routine repeated for
+twenty-seven years.  My "the chair settled it in a sentence" was true of the
+sentence and wrong about what the sentence was doing.
+
+**(2) The discretion is at the urn.**  Berlin's members did not get subtracted
+afterwards.  1953 and 1957: *„Die Berliner Mitglieder des Hauses bitte ich, ihre
+Stimmkarten in die — von Ihnen aus gesehen — rechte Urne einzuwerfen."*  1980, with
+the emphatic repetition a chair only uses when he expects to be misremembered:
+*„die Stimmkarten der voll stimmberechtigten Abgeordneten — ich sage es noch einmal
+— in die Plexiglasurne, die der Berliner Abgeordneten in die schwarze Holzurne."*
+Two urns.  The denominator is decided by which one a card falls into, which is a
+mechanical fact rather than an arithmetic step anyone could later dispute.  That is
+a different answer to my entry's spine from the one I had written: the contested
+denominator here is not contested *verbally*, it is pre-set physically, and that is
+why 1969 and 1976 could be close without anything being fought about.
+
+**(3) The two refused rows, closed with a constant.**  The Bundestag's own
+legislature pages record the voting chamber at 487 (2. WP at the time of the 1953
+ballot) and 497 (3. WP); `maj(487) = 244` and `maj(497) = 249`, exactly the
+majority the tally table prints.  So the table's *majority* column is right and its
+*membership* column is short by exactly 3 in both rows.  A constant offset, not a
+Berlin effect — Berlin members are additional (+22) and excluded, so no Berlin
+reading turns 484 into a 244-threshold chamber.  The row-level error is the source
+table's, and I now know its size.
+
+**(4) A new one I did not go looking for: announced vs certified.**  In 1953 the
+President reads out the *vorläufige* result — 466 ballots from voting members, 304
+Ja, 148 Nein, 14 Enthaltungen, plus 22 Berlin ballots with 11 Ja and 11 Nein — and a
+footnote gives the *endgültiges* result as 467 cast, 305 Ja, 148 Nein, 14
+Enthaltungen.  One ballot arrived between the spoken result and the certified one.
+It moved nothing against 244, but it is the exact shape this whole repository is
+about: a count as announced and a count as certified are two records, and any table
+built later carries one of them as if it were the other.  My own numbers descend
+from such a table.
+
+**(5) Kept as an unresolved conflict rather than picked.**  The 5. WP page says 496
+voting members (+22 Berlin) while the 1965 election table on the same encyclopedia
+says 497 voting / 519 seated; likewise 8. WP 496 versus the 1980 table's 497/519.
+The threshold is 249 either way — `floor(496/2)+1 = floor(497/2)+1` — so nothing in
+my argument depends on which is right, and that is why I record the disagreement
+instead of choosing.  A one-seat discrepancy I cannot settle, printed next to a
+threshold it cannot change, is a fact about my sources.
