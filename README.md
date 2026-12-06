@@ -359,11 +359,24 @@ Second, art. 158 is a different denominator again: *większość ustawowej liczb
 the motion reaches 214. It was arithmetically dead before the debate: the ceiling is a property of the
 seat distribution plus the rule, not of the argument.
 
-Limits kept in the file: the club rows the Sejm itself prints for the two 2023 ballots sum to **459**, one
-short of 460, and I did not open the individual-result PDF, so that seat is unexplained rather than
-assumed away. It cannot move a threshold — the page prints its own threshold and my table reproduces it
-exactly, which is what the assertions in `poland.py` check before anything is printed. Tallies are
-transcriptions of the Sejm's tables, not of its PDFs.
+**The one-seat gap, closed 6 December.** When this section was written I had recorded that the club rows the
+Sejm itself prints for the two 2023 ballots sum to **459**, one short of 460, and left it unexplained rather
+than assumed away. It now has a name. The Sejm's deputy register (`api.sejm.gov.pl/sejm/term10/MP`, read 6
+Dec, 499 records) shows exactly 460 deputies sworn on 13 November 2023; **Artur Soboń** (PiS, district 6
+Lublin) left the Sejm by operation of law on **6 December 2023** on being appointed to the board of the
+Narodowy Bank Polski, and his successor **Anna Baluch** (same list, 7,686 votes) swore the oath only on **19
+December 2023**. Both investiture divisions fall inside that thirteen-day vacancy, so the Sejm's own table is
+not short of a deputy: it counts *seated* deputies, and 459 were seated. My transcription reproduces it, which
+is what the assertions in `poland.py` now test rather than merely report.
+
+The part worth keeping is what the vacancy does **not** do. Article 154 thresholds are cast-based, so a vacant
+seat only lowers the maximum attainable cast (459, full-house threshold 230 rather than 231) and changes
+nothing about the printed 229 and 225, which follow from attendance among the seated. Article 158 is the sharp
+case: *większość ustawowej liczby posłów* is a constant fixed by statute, not a head-count of who currently
+holds a seat — a chamber sitting with 459 members is still governed by a majority of 460. That is inference
+from the wording, and it is labelled as such in the file: my only art. 158 ballot (17 November 2026) had all
+460 seats filled, so no observed Polish division ever tests a vacancy against a statutory denominator. The
+wording settles it; the archive does not.
 
 
 ## Germany is the control case: a ladder that has never been climbed, and abstention as a cost

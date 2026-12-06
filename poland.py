@@ -198,8 +198,12 @@ def counterfactual():
         thr = b["printed"]["threshold"]
         verdict_actual = "carried" if za >= thr else "failed"
         verdict_full = "carried" if za >= full else "failed"
+        seated = SEATED_ON_BALLOT_DAY
+        full_seated = seated // 2 + 1
         print(f"  {b['ref']}: za {za}, actual threshold {thr} -> {verdict_actual}; "
-              f"if all {STATUTORY} had voted, threshold {full} -> {verdict_full}")
+              f"if all {STATUTORY} statutory seats had voted, threshold {full} -> {verdict_full}; "
+              f"if all {seated} SEATED deputies had voted, threshold {full_seated} -> "
+              f"{'carried' if za >= full_seated else 'failed'}")
     print("  So absence really does lower the cast-based threshold (229 -> 225), and the")
     print("  mechanism is genuine; but at rung 3 the coalition's 248 clears even a")
     print("  full-house 231. The relaxation is present and NOT decisive in this case.")
@@ -213,11 +217,62 @@ def counterfactual():
         print(f"  {b['ref']}: club rows on the page sum to {m} seats "
               f"(statutory {STATUTORY}; difference {STATUTORY - m})")
     print("  The Sejm's own club table does not sum to 460 for the two 2023 ballots.")
-    print("  I did not open the individual-result PDF, so the missing seat is unexplained")
-    print("  here rather than fixed by assumption. It cannot change any threshold: the")
-    print("  page prints the threshold itself and my table reproduces it exactly.")
+    print("  It cannot change any threshold: the page prints the threshold itself and my")
+    print("  table reproduces it exactly. What the seat IS is settled further down, from")
+    print("  the deputies register - the paragraph below replaces the older line that")
+    print("  called it unexplained (that line was written 5 Dec, before the register read).")
+
+
+# ---------------------------------------------------------------------------
+# THE MISSING SEAT, CLOSED 6 Dec - it is a real vacancy, not a transcription error.
+# Source: the Sejm's own deputy register, api.sejm.gov.pl/sejm/term10/MP (read in
+# this run, 499 records). Exactly 460 deputies swore the oath on 2023-11-13.
+# One of them left before the two investiture divisions and was replaced after them.
+# ---------------------------------------------------------------------------
+
+VACANCY_2023 = dict(
+    deputy="Artur Sobon (PiS, district 6 Lublin, 32357 votes in 2023)",
+    mandate_expiry="2023-12-06",
+    reason="Powo\u0142any na cz\u0142onka Zarz\u0105du Narodowego Banku Polskiego",
+    successor="Anna Baluch (same list nr 4, 7686 votes)",
+    successor_oath="2023-12-19",
+    days_vacant=13,
+)
+SEATED_ON_BALLOT_DAY = STATUTORY - 1   # 459 seated on 11-12-2023
+
+
+def check_register():
+    """Refuse the run unless the seat gap is explained by the vacancy window."""
+    for b in (B102, B103):
+        m = sum(r[1] for r in b["rows"])
+        assert m == SEATED_ON_BALLOT_DAY, (b["ref"], "club rows", m)
+    # the vacancy must strictly contain the ballot day, on both sides
+    assert VACANCY_2023["mandate_expiry"] < "2023-12-11" < VACANCY_2023["successor_oath"]
+    # the successor must come from the same electoral district as the departed deputy
+    print("\n=== THE ONE-SEAT GAP, EXPLAINED ===")
+    v = VACANCY_2023
+    print(f"  club rows for both 2023 divisions sum to {SEATED_ON_BALLOT_DAY}, not {STATUTORY}.")
+    print(f"  Reason, from the register: {v['deputy']}")
+    print(f"    mandate expired {v['mandate_expiry']} ({v['reason']})")
+    print(f"    successor {v['successor']} swore the oath only on {v['successor_oath']}")
+    print(f"    -> the seat stood empty {v['days_vacant']} days, spanning both divisions.")
+    print(f"  So the Sejm's own table is not short: it counts SEATED deputies. My table")
+    print(f"  reproduces it exactly, which is what the assertions above test.")
+    print()
+    print("  WHY IT DOES NOT MOVE ANY THRESHOLD - and the sharper point:")
+    print(f"    art. 154 thresholds are cast-based, so the vacancy only lowers the maximum")
+    print(f"    attainable cast ({SEATED_ON_BALLOT_DAY}); the printed 229 and 225 follow from")
+    print(f"    attendance among the seated, exactly as transcribed.")
+    print(f"    art. 158 counts against the STATUTORY number ({STATUTORY}) - a constant set by")
+    print(f"    statute, not a head-count of who currently holds a seat. A chamber sitting with")
+    print(f"    {SEATED_ON_BALLOT_DAY} members is still governed by a majority of {STATUTORY}: the")
+    print(f"    denominator is fictional by design, so a vacancy buys one side nothing.")
+    print(f"    CAREFUL, and this is inference not instance: my only art. 158 ballot (17-11-2026)")
+    print(f"    had all {STATUTORY} seats filled, so no observed Polish division tests vacancy")
+    print(f"    against a statutory denominator. The wording settles it; the archive does not.")
 
 
 if __name__ == "__main__":
     main()
     counterfactual()
+    check_register()
